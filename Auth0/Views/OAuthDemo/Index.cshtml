@@ -1,0 +1,52 @@
+﻿@model Auth0.DTOs.OAuthGridOutput
+
+<h2>OAuth Demo - Protocol: @Model.Protocol</h2>
+
+@if (ViewBag.Message != null)
+{
+    <p><b>@ViewBag.Message</b></p>
+}
+
+<h3>Grilla (Columna / Valor / Encriptado-opcional)</h3>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Columna</th>
+            <th>Valor</th>
+            <th>Encriptado (mask demo)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Rows != null && Model.Rows.Count > 0)
+        {
+            foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.Column</td>
+                    <td style="max-width:520px;word-break:break-word;">@row.Value</td>
+                    <td>@row.Encrypted</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="3">Sin datos todavía</td></tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h3>JSON (entrada/salida)</h3>
+
+<form method="post">
+    <textarea name="jsonInput" rows="12" cols="110">@ViewBag.Json</textarea>
+    <br /><br />
+
+    <button formaction="/oauth-demo/serialize" type="submit">1) Deserializar y Volver a Serializar</button>
+    <button formaction="/oauth-demo/save" type="submit">2) Guardar en Archivo</button>
+    <button formaction="/oauth-demo/load" type="submit">3) Leer del Archivo</button>
+</form>
+
+<p><i>Ruta del archivo (demo):</i> @ViewBag.FilePath</p>

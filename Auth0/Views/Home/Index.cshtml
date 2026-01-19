@@ -1,0 +1,164 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero {
+        padding: 28px 24px;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+        max-width: 980px;
+        margin: 18px auto;
+        box-shadow: 0 8px 24px rgba(0,0,0,.06);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+        .hero h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            letter-spacing: .2px;
+        }
+
+        .hero p {
+            margin: 0 0 18px 0;
+            color: #4b5563;
+            line-height: 1.45;
+        }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+    }
+
+    .card-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #111827;
+        background: #fff;
+        transition: transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+    }
+
+        .card-link:hover {
+            transform: translateY(-1px);
+            border-color: #d1d5db;
+            box-shadow: 0 10px 24px rgba(0,0,0,.08);
+        }
+
+    .left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .title {
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .desc {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .pill {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        color: #374151;
+        background: #f9fafb;
+        white-space: nowrap;
+    }
+
+    .danger {
+        background: #fff1f2;
+        border-color: #fecdd3;
+        color: #9f1239;
+    }
+
+    .info {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1d4ed8;
+    }
+
+    .ok {
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+        color: #047857;
+    }
+
+    .warn {
+        background: #fffbeb;
+        border-color: #fde68a;
+        color: #92400e;
+    }
+
+    .footer-note {
+        margin-top: 16px;
+        color: #6b7280;
+        font-size: 12px;
+    }
+</style>
+
+<div class="hero">
+    <h1>Auth0 + PostgreSQL + OAuth Demo</h1>
+    <p>
+        Project quick access. If you are not logged in, <b>Profile</b> y <b>Claims</b> They are going to ask you to log in.
+    </p>
+
+    <div class="grid">
+        <a class="card-link" href="/Account/Login?returnUrl=/Account/Profile">
+            <div class="left">
+                <div class="title">Login</div>
+                <div class="desc">Log in and then go to the Profile</div>
+            </div>
+            <span class="pill ok">/Account/Login</span>
+        </a>
+
+        <a class="card-link" href="/Account/Profile">
+            <div class="left">
+                <div class="title">Profile</div>
+                <div class="desc">See user's name, email, and photo</div>
+            </div>
+            <span class="pill info">/Account/Profile</span>
+        </a>
+
+        <a class="card-link" href="/oauth-demo">
+            <div class="left">
+                <div class="title">OAuth Demo (GridLock)</div>
+                <div class="desc">Grid + JSON + save/read file</div>
+            </div>
+            <span class="pill warn">/oauth-demo</span>
+        </a>
+
+        <a class="card-link" href="/claims">
+            <div class="left">
+                <div class="title">See Claims (debug)</div>
+                <div class="desc">List of user's actual claims</div>
+            </div>
+            <span class="pill info">/claims</span>
+        </a>
+
+        <a class="card-link" href="/Account/Logout">
+            <div class="left">
+                <div class="title">Logout</div>
+                <div class="desc">Log out of the app </div>
+            </div>
+            <span class="pill danger">/Account/Logout</span>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        First try <b>Sign In</b>, then go to <b>OAuth Demo</b> to see the real data.
+    </div>
+</div>
