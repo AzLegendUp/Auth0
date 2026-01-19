@@ -64,5 +64,5 @@ This helps visualize which OAuth fields are available and how sensitive data can
 
 ---
 
-## Project Structure (Simplified)
+## 
 
